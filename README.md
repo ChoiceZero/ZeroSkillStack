@@ -13,10 +13,12 @@ A gallery of agent skills. Each skill lives in its own folder with its README, `
 Copy a skill folder into a skills directory your agent reads. For example, with `finish-app`:
 
 ```bash
-cp -r finish-app ~/.claude/skills/
+mkdir -p ~/.claude/skills ~/.agents/skills
+cp -r finish-app ~/.claude/skills/            # Claude Code
+cp -r finish-app ~/.agents/skills/            # Codex, Cursor, Gemini CLI, OpenCode, ...
 ```
 
-Claude Code can also install it as a plugin:
+Or copy it into `.agents/skills/` or `.claude/skills/` inside a project. Claude Code also installs it as a plugin:
 
 ```bash
 claude plugin marketplace add ChoiceZero/ZeroSkillStack
