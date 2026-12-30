@@ -3,7 +3,7 @@ import pathlib
 import sys
 import unittest
 
-sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "skills/finish-app/scripts"))
+sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "finish-app/scripts"))
 import release
 
 

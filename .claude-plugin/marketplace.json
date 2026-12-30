@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "finish-app",
-      "source": "./",
+      "source": "./finish-app",
       "description": "Pick the missing pieces of an app from a checklist and have them built."
     }
   ]
