@@ -28,7 +28,7 @@ An app with no UI (CLI, library, service) has no pages. Offer the matching form:
 
 ## Step 2: Ask what to add
 
-Use your harness's question tool with multi-select checkboxes if it has one (in Claude Code, `AskUserQuestion` with `multiSelect: true`). Ask the three groups below in three calls, back to back; if the tool allows fewer questions or options per call, split them further. Put what you found in the option descriptions ("Exists, but has no install section"). Drop options that cannot apply, and drop ones that are already complete. Merge a group that shrinks to one option into a neighbour. In a group with room, add "None". In a full one, end the question with "(Other: none)".
+Use your harness's question tool with multi-select checkboxes if it has one (in Claude Code, `AskUserQuestion` with `multiSelect: true`). Ask the three groups below in three calls, back to back; if the tool allows fewer questions or options per call, split them further, but never split a single-choice question such as the scheme, because two halves can give two answers. Print that one as a numbered list instead. Put what you found in the option descriptions ("Exists, but has no install section"). Drop options that cannot apply, and drop ones that are already complete. Merge a group that shrinks to one option into a neighbour. In a group with room, add "None". In a full one, end the question with "(Other: none)".
 
 If the user already named the pieces, do not ask for them again. Ask the scheme question from call 3 if they gave no scheme, together with the step 3 details.
 
