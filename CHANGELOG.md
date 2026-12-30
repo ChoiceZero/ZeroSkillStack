@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- The repo is now the ZeroSkillStack skill gallery; `finish-app` and its README live in `finish-app/`
+
 ## [1.1.0] - 2026-12-23
 
 ### Added
