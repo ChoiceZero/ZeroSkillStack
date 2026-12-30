@@ -17,7 +17,7 @@ You can pick from:
 
 It also asks in which scheme to add them: one commit per feature on a new branch, one pull request per feature, one pull request for everything, or leave changes uncommitted. Only what you select is built.
 
-Part of the [ZeroSkillStack](../README.md) gallery.
+Part of the [ZeroSkillStack](https://github.com/ChoiceZero/ZeroSkillStack) gallery.
 
 ## Install
 
@@ -75,7 +75,7 @@ For a test version such as `1.1.1-beta.1`, run **Prerelease** instead. It needs 
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/ChoiceZero/ZeroSkillStack/blob/main/LICENSE)
 
 ---
 
