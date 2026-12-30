@@ -29,7 +29,9 @@ Links and sources stay next to the text they support. Passwords, tokens and keys
 From a clone of this repo, copy the folder into a skills directory your agent reads:
 
 ```bash
-cp -r thread2doc ~/.claude/skills/
+mkdir -p ~/.claude/skills ~/.agents/skills
+cp -r thread2doc ~/.claude/skills/            # Claude Code
+cp -r thread2doc ~/.agents/skills/            # Codex, Cursor, Gemini CLI, OpenCode, ...
 ```
 
 Claude Code can also install it as a plugin:

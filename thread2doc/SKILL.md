@@ -1,8 +1,6 @@
 ---
 name: thread2doc
 description: Turn a whole thread, chat or conversation into structured Markdown (.md) files. Asks with selectors which version to write (word-for-word copy, restructured, expanded, summary or cheatsheet), which visuals to include (tables, images, diagrams, callouts) and what to leave out, then delivers only the .md files with every link and source kept. Use it whenever the user wants to save, export, document, archive, write up, summarize or hand over a conversation as a file, says "turn this thread into a doc", "make a cheatsheet of this chat", "save this conversation as markdown" or "write up what we did here", even if they do not name the skill. Works on the current thread and on one that is pasted, linked or in a file.
-# Pre-approved only. Everything else still works and asks as usual.
-allowed-tools: Read, Glob, Grep
 ---
 
 # thread2doc
