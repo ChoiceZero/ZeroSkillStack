@@ -49,7 +49,7 @@ jobs:
         env:
           VERSION: ${{ needs.plan.outputs.version }}
         run: |
-          for file in package.json finish-app/.claude-plugin/plugin.json; do
+          for file in package.json */.claude-plugin/plugin.json; do
             if [ "$(jq -r .version "$file")" != "$VERSION" ]; then
               echo "::error file=$file::Set the version to $VERSION before you release"
               exit 1
@@ -60,8 +60,10 @@ jobs:
           VERSION: ${{ needs.plan.outputs.version }}
         run: |
           mkdir dist
-          cp LICENSE finish-app/
-          zip -r "dist/finish-app-$VERSION.zip" finish-app -x "finish-app/evals/*"
+          for skill in finish-app thread2doc; do
+            cp LICENSE "$skill/"
+            zip -r "dist/$skill-$VERSION.zip" "$skill" -x "$skill/evals/*"
+          done
       - uses: actions/upload-artifact@v7
         with:
           name: build

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="thread2doc logo: a page with a folded corner and the tail of a chat bubble">
+  <rect width="160" height="160" rx="36" fill="#62cdb0"/>
+  <path d="M46 22H98L128 52V108a10 10 0 0 1-10 10H74L44 144V118a10 10 0 0 1-10-10V32a10 10 0 0 1 12-10z" fill="#fffaf0"/>
+  <path d="M98 22L128 52H106a8 8 0 0 1-8-8z" fill="#17211f"/>
+  <path d="M54 50H78M54 72H108M54 94H92" fill="none" stroke="#17211f" stroke-width="12" stroke-linecap="round"/>
+</svg>

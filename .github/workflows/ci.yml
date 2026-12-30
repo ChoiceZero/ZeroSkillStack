@@ -26,5 +26,6 @@ jobs:
           curl -fsSL https://claude.ai/install.sh | bash
           ~/.local/bin/claude plugin validate .
           ~/.local/bin/claude plugin validate finish-app
+          ~/.local/bin/claude plugin validate thread2doc
       - name: Lint the workflows and the templates
         run: pipx run --spec actionlint-py actionlint .github/workflows/*.yml finish-app/assets/workflows/*.yml

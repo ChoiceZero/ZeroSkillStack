@@ -5,6 +5,6 @@
   "keywords": ["claude", "claude-code", "claude-plugin", "agent-skills", "skills"],
   "author": "ChoiceZero",
   "license": "MIT",
-  "files": ["finish-app", ".claude-plugin", "README.md", "LICENSE"],
+  "files": ["finish-app", "thread2doc", ".claude-plugin", "README.md", "LICENSE"],
   "scripts": { "test": "python3 tests/test_release.py" }
 }

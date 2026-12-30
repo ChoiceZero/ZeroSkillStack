@@ -8,6 +8,11 @@
       "name": "finish-app",
       "source": "./finish-app",
       "description": "Pick the missing pieces of an app from a checklist and have them built."
+    },
+    {
+      "name": "thread2doc",
+      "source": "./thread2doc",
+      "description": "Turn a whole thread into structured Markdown files."
     }
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "name": "thread2doc",
+  "description": "Turn a whole thread into structured Markdown files: word-for-word copy, restructured, expanded, summary or cheatsheet.",
+  "version": "1.1.0",
+  "author": { "name": "ChoiceZero", "url": "https://github.com/ChoiceZero" },
+  "license": "MIT",
+  "keywords": ["claude-skill", "thread2doc", "markdown", "documentation", "summary"]
+}
