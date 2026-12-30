@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+### Added
+- `thread2doc` skill: turns a whole thread into structured Markdown files
+
 ### Changed
 - The repo is now the ZeroSkillStack skill gallery; `finish-app` and its README live in `finish-app/`
 

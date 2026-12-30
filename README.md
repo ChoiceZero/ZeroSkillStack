@@ -7,6 +7,7 @@ A gallery of agent skills. Each skill lives in its own folder with its README, `
 | Skill | What it does |
 |---|---|
 | [finish-app](finish-app/README.md) | Pick the missing pieces of a finished app from a checklist and have them built: pages, licenses, docs, sponsor links, CI and releases. |
+| [thread2doc](thread2doc/README.md) | Turn a whole thread into structured Markdown files: word-for-word copy, restructured, expanded, summary or cheatsheet. |
 
 ## Install
 
@@ -26,7 +27,8 @@ claude plugin install finish-app@choicezero-skills
 ## Layout
 
 ```
-finish-app/    the skill, its README and its bundled files
+finish-app/    one folder per skill, with its README and bundled files
+thread2doc/
 .claude-plugin/marketplace.json    the Claude Code plugin marketplace
 CHANGELOG.md   release notes for the stack
 tests/         tests for the repository scripts
