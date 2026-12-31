@@ -17,6 +17,7 @@ PREFIX = ""          # tag prefix, "v" for v0.0.1
 SCHEME = "semver"    # "semver" (0.0.1, 0.0.2, ...) or "calver" (2026.1.1, 2026.1.2, ...)
 BASE = (0, 0, 0)     # last version shipped before this script existed, if it has no tag
 MAIN = "main"        # default branch: PRs from it (main -> release) are promotions, not changes
+MAX_CHANGES = 100_000  # characters, since GitHub refuses release notes over 125,000
 
 
 def run(*cmd):
@@ -78,14 +79,17 @@ def render(prs, shas, commits, tag, previous, repo_url):
     """List PRs whose merge commit is in the range; list commits only if there are none."""
     merged = [pr for pr in prs if (pr.get("mergeCommit") or {}).get("oid") in shas
               and (pr["headRefName"] != MAIN or pr["isCrossRepository"])]
-    lines = ["## What's changed", ""]
+    changes = []
     if merged:
         for pr in sorted(merged, key=lambda pr: pr["number"]):
             author = ((pr.get("author") or {}).get("login") or "ghost").removeprefix("app/")
-            lines.append(f"- {pr['title']} by @{author} in {pr['url']}")
+            changes.append(f"- {pr['title']} by @{author} in {pr['url']}")
     else:
-        lines += [f"- {commit}" for commit in commits] or ["- No changes"]
-    lines.append("")
+        changes = [f"- {commit}" for commit in commits] or ["- No changes"]
+    text = "\n".join(changes)
+    if len(text) > MAX_CHANGES:
+        text = text[:MAX_CHANGES].rsplit("\n", 1)[0] + "\n- ... and more, see the full changelog"
+    lines = ["## What's changed", "", text, ""]
     if previous:
         lines.append(f"**Full changelog**: {repo_url}/compare/{previous}...{tag}")
     else:

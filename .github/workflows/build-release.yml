@@ -31,6 +31,7 @@ jobs:
         env:
           CHANNEL: ${{ inputs.channel }}
           BUMP: ${{ inputs.bump }}
+        shell: bash # turns on pipefail, so a failed plan stops the release
         run: python3 .github/scripts/release.py plan --channel "$CHANNEL" --bump "$BUMP" | tee -a "$GITHUB_OUTPUT"
 
   ci:
@@ -60,7 +61,8 @@ jobs:
           VERSION: ${{ needs.plan.outputs.version }}
         run: |
           mkdir dist
-          for skill in finish-app thread2doc; do
+          for plugin in */.claude-plugin; do
+            skill=${plugin%/*}
             cp LICENSE "$skill/"
             zip -r "dist/$skill-$VERSION.zip" "$skill" -x "$skill/evals/*"
           done

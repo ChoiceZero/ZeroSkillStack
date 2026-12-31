@@ -62,7 +62,7 @@ End the question with "(Other: none)". Drop options that have nothing to show, s
 
 ## Step 4: Ask about cuts and considerations
 
-Ask only about what you really found, naming the actual section or message. Use one call with up to 4 questions. If nothing needs a decision, skip the call.
+Ask only about what you really found, naming the actual section or message. Use one call with up to 4 questions, and a second call if there are more. If nothing needs a decision, skip the call.
 
 - **Sections that look irrelevant** (multi-select: "Which of these should I leave out?"): small talk, detours, failed attempts, repeated output, long tool logs. Say in one phrase why each looks irrelevant. Keep whatever the user does not pick. If there is only one candidate, add "Keep everything".
 - **Private data**: names, emails, internal URLs, local paths. Offer to keep or replace them.
@@ -106,7 +106,7 @@ Read each file once as someone who was not in the thread, and fix what fails:
 - Every number, command and quote matches the thread.
 - Fences are closed, tables have equal columns, relative links and the table of contents resolve.
 - Mermaid blocks use simple syntax, with labels that contain punctuation in quotes.
-- No secret is left. Search for `sk-`, `ghp_`, `token`, `password`, `BEGIN` and `Bearer`.
+- No secret is left. Search for `sk-`, `ghp_`, `github_pat_`, `AKIA`, `token`, `secret`, `password`, `BEGIN`, `Bearer`, and logins inside URLs (`://user:password@host`).
 
 ## Step 7: Reply
 
