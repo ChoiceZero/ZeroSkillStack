@@ -40,8 +40,8 @@ One matrix entry per platform and processor, in `build-release.yml`. CI tests on
 
 - Labels change. Check them in the `actions/runner-images` README, and do not use a label `actionlint` or that README does not know.
 - Linux binaries need the glibc of the build system or newer. Build on the oldest Ubuntu runner still offered if old distributions matter.
-- Put platform and processor in each file name: `app-0.0.2-windows-x64.exe`. Users choose by name, and equal names overwrite each other.
-- If a step differs by platform, add a matrix field or `if: runner.os == 'Windows'`. Give a platform its own job only when little is shared, as with Android and iOS.
+- Put platform and processor in each file name: `app-0.0.2-windows-x64.exe`. Users choose by name, and equal names stop the release.
+- If a step differs by platform, add a matrix field or `if: runner.os == 'Windows'`. Give a platform its own job only when little is shared, as with Android and iOS. Name its artifact `build-<platform>` and add the job to `needs` in `publish`, or its files are left out.
 - One failing platform stops the whole release. That is intended: a release with a missing platform confuses users and update checks.
 - List the download for each platform in the README.
 
@@ -76,8 +76,8 @@ From this skill's folder into the target repo:
 Then:
 
 1. In `release.py` set `PREFIX`, `SCHEME` and `MAIN`. If the app already shipped, say, 1.4.0 without a tag, set `BASE = (1, 4, 0)`, or it would start at 0.0.1. Existing prerelease tags of another shape need a change to `parse`.
-2. In the trigger files enable the chosen triggers and delete the commented ones. Keep `workflow_dispatch` in `prerelease.yml` in every case. Set the branch name. Set `channel` in `prerelease.yml`. A channel other than beta or nightly must be added to `choices` in `release.py`.
-3. In `build-release.yml` replace the failing `TODO` step with setup, version stamp and build. Fill the matrix with the platforms chosen, and do the same in `ci.yml`. A project that ships no files drops the `build` job and the download step, uses `needs: [plan, ci]` in `publish`, and drops `"${files[@]}"`.
+2. In the trigger files enable the chosen triggers and delete the commented ones. Keep `workflow_dispatch` in `prerelease.yml` in every case. Set the branch name, also in `ci.yml`: with `main` there, a repo on `master` never runs CI on push. Set `channel` in `prerelease.yml`. A channel other than beta or nightly must be added to `choices` in `release.py`.
+3. In `build-release.yml` replace the failing `TODO` step with setup, version stamp and build. Fill the matrix with the platforms chosen, and do the same in `ci.yml`. A project that ships no files drops the `build` job and the download step, uses `needs: [plan, ci]` in `publish`, and drops the `mapfile` line and `"${files[@]}"`.
 4. If the user did not choose CI, remove the `ci` job, set `needs: plan` and `if: needs.plan.outputs.skip != 'true'` on `build`, and run the tests as a step there. Broken code must not be released either way.
 5. Check that the action versions are current: `gh api repos/actions/checkout/releases/latest --jq .tag_name`.
 6. Run `python3 .github/scripts/release.py plan --channel stable` locally and compare with the user's answers.
@@ -98,7 +98,7 @@ The tag is the source of truth, so the build writes `$VERSION` into the manifest
 | Python | PEP 440 has no nightly: `v=${VERSION/-beta./b}; v=${v/-nightly./.dev}`, then write `$v` into `pyproject.toml` |
 | Go | `-ldflags "-X main.version=$VERSION"` |
 | .NET | `-p:Version=$VERSION` |
-| Android, Flutter | `versionName` takes `$VERSION`. `versionCode` must be an integer that always rises: `github.run_number` differs per workflow, so use the commit count |
+| Android, Flutter | `versionName` takes `$VERSION`. `versionCode` must be an integer that always rises: `github.run_number` differs per workflow, so use the commit count: `git rev-list --count HEAD`, with `fetch-depth: 0` on the checkout in `build`. Without it the count is always 1 |
 | iOS, macOS, MSI | numeric only: use the part before `-`, and a rising build number |
 
 ## Pitfalls
@@ -110,9 +110,9 @@ The tag is the source of truth, so the build writes `$VERSION` into the manifest
 | Version starts again at 0.0.1 | Checkout without `fetch-depth: 0`, a wrong `PREFIX`, or local tags never pushed. Tell the user to run `git push origin --tags` first |
 | Notes of a release branch show no PRs | `main` was squashed or rebased into the release branch, which changes the commit ids. Fast-forward it or use a merge commit |
 | Merging the new workflow publishes at once | Expected with a push trigger. Warn the user before they merge |
-| Fast pushes give fewer prereleases than pushes | GitHub keeps one waiting run per concurrency group. The next prerelease includes the skipped changes. `queue: max` keeps them all |
+| Fast pushes give fewer prereleases than pushes | GitHub keeps one waiting run per concurrency group. The next prerelease includes the skipped changes. `queue: max` keeps them all. `actionlint` 1.7.12 does not know that key yet, so ignore that one error |
 | Manual button missing | `workflow_dispatch` shows up only once the file is on the default branch |
-| Upload fails on duplicate names | Matrix builds produced equal file names. Add OS and architecture |
+| Upload fails on duplicate names | Matrix builds produced equal file names. Add platform and processor |
 | Hotfix while 0.1.0-beta.1 exists becomes 0.1.0 | By design the next stable is the pending version. For a real 0.0.x hotfix, create that release by hand |
 | Stable on push cannot raise minor or major | Run the prerelease by hand with that bump first. The next stable takes over its version |
 | Install warnings on Windows or macOS | Unsigned builds. See [signing.md](signing.md) |

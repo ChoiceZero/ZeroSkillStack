@@ -24,8 +24,8 @@ jobs:
       - name: Validate the plugin
         run: |
           curl -fsSL https://claude.ai/install.sh | bash
-          ~/.local/bin/claude plugin validate .
-          ~/.local/bin/claude plugin validate finish-app
-          ~/.local/bin/claude plugin validate thread2doc
+          for plugin in .claude-plugin */.claude-plugin; do
+            ~/.local/bin/claude plugin validate "$(dirname "$plugin")"
+          done
       - name: Lint the workflows and the templates
         run: pipx run --spec actionlint-py actionlint .github/workflows/*.yml finish-app/assets/workflows/*.yml

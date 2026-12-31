@@ -36,6 +36,29 @@ CHANGELOG.md   release notes for the stack
 tests/         tests for the repository scripts
 ```
 
+## Development
+
+```bash
+python3 tests/test_release.py
+```
+
+The `thread2doc` evals run the skill with your own Claude account, which costs usage:
+
+```bash
+claude plugin eval thread2doc --scaffold --allow-tools Write Edit Bash
+```
+
+### Releasing
+
+Git tags decide the next version.
+
+1. Set the new version in `package.json` and every `<skill>/.claude-plugin/plugin.json`, add it to `CHANGELOG.md`, and merge.
+2. Run **Release** in the Actions tab and choose patch, minor or major. It stops if the manifests do not match.
+
+The release lists the pull requests merged since the last stable one and contains each skill as a zip.
+
+For a test version such as `1.1.1-beta.1`, run **Prerelease** instead. It needs no version change and lists the pull requests since the last prerelease.
+
 ## Developer
 
 [Unax Martinez Llorente (ChoiceZero)](https://github.com/ChoiceZero)

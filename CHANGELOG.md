@@ -10,6 +10,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 ### Changed
 - The repo is now the ZeroSkillStack skill gallery; `finish-app` and its README live in `finish-app/`
 
+### Fixed
+- Release template: a failed version step stops the release instead of going on without a version
+- Release template: only files from the `build` job are published, and equal file names stop the release instead of replacing each other
+- Release notes with thousands of changes are shortened to fit GitHub's limit
+- Release guide: the Android version code needs the full git history, and `ci.yml` needs the repo's own default branch
+- `thread2doc` also checks for logins inside URLs before it delivers a file
+
 ## [1.1.0] - 2026-12-23
 
 ### Added

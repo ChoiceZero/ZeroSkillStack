@@ -1,9 +1,12 @@
 import datetime
 import pathlib
+import subprocess
 import sys
+import tempfile
 import unittest
 
-sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "finish-app/scripts"))
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "finish-app/scripts"))
 import release
 
 
@@ -82,6 +85,23 @@ class Notes(unittest.TestCase):
 
     def test_commits_without_prs(self):
         self.assertIn("- direct (abc)", release.render(self.prs, set(), ["direct (abc)"], "v2", "", "R"))
+
+    def test_long_notes_fit_in_a_release(self):
+        text = release.render([], set(), ["x" * 50] * 3000, "v2", "v1", "R")
+        self.assertLess(len(text), 125_000)
+        self.assertIn("x\n- ... and more", text)
+        self.assertIn("R/compare/v1...v2", text)
+
+
+class ThisRepo(unittest.TestCase):
+    def test_first_release_is_the_manifest_version(self):
+        with tempfile.TemporaryDirectory() as repo:
+            subprocess.run(["git", "init", "-q", repo], check=True)
+            subprocess.run(["git", "-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.com",
+                            "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty", "-m", "first"], check=True)
+            out = subprocess.run([sys.executable, ROOT / ".github/scripts/release.py", "plan", "--channel", "stable"],
+                                 cwd=repo, check=True, text=True, stdout=subprocess.PIPE).stdout
+        self.assertIn("version=1.1.0\n", out)
 
 
 if __name__ == "__main__":
