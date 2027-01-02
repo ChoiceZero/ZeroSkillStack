@@ -15,6 +15,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 - Release template: only files from the `build` job are published, and equal file names stop the release instead of replacing each other
 - Release notes with thousands of changes are shortened to fit GitHub's limit
 - Release guide: the Android version code needs the full git history, and `ci.yml` needs the repo's own default branch
+- Release guide: a Docker job also needs `packages: write` in the workflows that call it, and a project without files or CI keeps the check that skips empty releases
 - `thread2doc` also checks for logins inside URLs before it delivers a file
 
 ## [1.1.0] - 2026-12-23
