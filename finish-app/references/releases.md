@@ -36,7 +36,7 @@ One matrix entry per platform and processor, in `build-release.yml`. CI tests on
 | Android | `ubuntu-latest` | `.apk` for GitHub, `.aab` for Play |
 | iOS | `macos-latest` | `.ipa` through TestFlight or the store. GitHub users cannot install it |
 | Web | `ubuntu-latest` | `.zip`, plus a deploy job |
-| Docker | `ubuntu-latest` | push to `ghcr.io` in its own job with `packages: write`, no file in `dist/` |
+| Docker | `ubuntu-latest` | push to `ghcr.io` in its own job with `packages: write`, also granted in `release.yml` and `prerelease.yml`. No file in `dist/` |
 
 - Labels change. Check them in the `actions/runner-images` README, and do not use a label `actionlint` or that README does not know.
 - Linux binaries need the glibc of the build system or newer. Build on the oldest Ubuntu runner still offered if old distributions matter.
@@ -78,7 +78,7 @@ Then:
 1. In `release.py` set `PREFIX`, `SCHEME` and `MAIN`. If the app already shipped, say, 1.4.0 without a tag, set `BASE = (1, 4, 0)`, or it would start at 0.0.1. Existing prerelease tags of another shape need a change to `parse`.
 2. In the trigger files enable the chosen triggers and delete the commented ones. Keep `workflow_dispatch` in `prerelease.yml` in every case. Set the branch name, also in `ci.yml`: with `main` there, a repo on `master` never runs CI on push. Set `channel` in `prerelease.yml`. A channel other than beta or nightly must be added to `choices` in `release.py`.
 3. In `build-release.yml` replace the failing `TODO` step with setup, version stamp and build. Fill the matrix with the platforms chosen, and do the same in `ci.yml`. A project that ships no files drops the `build` job and the download step, uses `needs: [plan, ci]` in `publish`, and drops the `mapfile` line and `"${files[@]}"`.
-4. If the user did not choose CI, remove the `ci` job, set `needs: plan` and `if: needs.plan.outputs.skip != 'true'` on `build`, and run the tests as a step there. Broken code must not be released either way.
+4. If the user did not choose CI, remove the `ci` job, set `needs: plan` and `if: needs.plan.outputs.skip != 'true'` on `build` (on `publish` if there is no `build`), and run the tests as a step there. Broken code must not be released either way.
 5. Check that the action versions are current: `gh api repos/actions/checkout/releases/latest --jq .tag_name`.
 6. Run `python3 .github/scripts/release.py plan --channel stable` locally and compare with the user's answers.
 
